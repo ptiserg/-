@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогодняя Сказка</title>
+    <style>
+        /* Базовые настройки */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b1c1a; /* Темный еловый цвет на случай загрузки */
+            color: #ffffff;
+        }
+
+        /* Первый экран (Hero Section) */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            /* Мобильный фон по умолчанию */
+            background-image: url('winter-mobile.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Затемнение фона для читаемости текста */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(8, 30, 25, 0.4); /* Темно-зеленое полупрозрачное наложение */
+            z-index: 1;
+        }
+
+        /* Контент поверх затемнения */
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Заголовок */
+                h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+            margin-bottom: 10px;
+        }
+
+        /* Блок с информацией (для кого, дата, время, адрес) */
+        .event-info {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            line-height: 1.6;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .event-info span {
+            display: block;
+        }
+
+        /* Светлая полоса с ценами */
+        .price-bar {
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #1a1a1a;
+            padding: 15px 30px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin: 15px 0;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Красная кнопка */
+        .btn {
+            background-color: #d32f2f;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4);
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: #b71c1c;
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+ 
+    /* Блок записи (цель кнопки) */
+        .registration-section {
+            background-color: #f4f4f4;
+            color: #333;
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .registration-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #0b1c1a;
+        }
+
+        .registration-placeholder {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            border: 2px dashed #ccc;
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        /* Медиа-запрос для компьютеров */
+        @media (min-width: 768px) {
+            .hero {
+                background-image: url('winter-wide.webp');
+            }
+            .price-bar {
+                flex-direction: row;
+                justify-content: space-around;
+            }
+            .price-item {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Первый экран -->
+        <header class="hero">
+        <!-- Обозначение 3 в правом верхнем углу -->
+        <div style="position: absolute; top: 15px; right: 20px; font-size: 1.2rem; font-weight: bold; z-index: 10;">3+</div>
+        
+        <!-- Названия ДЦ в верхней части -->
+        <div style="position: absolute; top: 45px; width: 100%; text-align: center; z-index: 10;">
+            <div style="font-size: 1.2rem; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 2px 5px rgba(0,0,0,0.6);">
+                ДЦ НОВЫЙ МИР &nbsp;|&nbsp; BOOMKIDS
+            </div>
+        </div>
+
+                <div class="hero-content">
+            <h1>Новогодняя сказка</h1>
+            
+            <h2 style="font-size: clamp(1.2rem, 3vw, 1.8rem); font-weight: 400; margin-top: -10px; margin-bottom: 15px; text-shadow: 0 2px 5px rgba(0,0,0,0.7);">
+                Маленькие гости. Большой праздник.
+            </h2>
+            
+            <div class="event-info">
+                <p style="max-width: 650px; margin: 0 auto 15px; font-size: clamp(1rem, 2.5vw, 1.2rem); line-height: 1.5; text-shadow: 0 2px 5px rgba(0,0,0,0.7);">
+                    Приглашаем детей и их родителей на новогодний утренник в ДЦ «Новый мир» (г. Калуга, ул. Гурьянова, 41)
+                </p>
+                
+                <span><strong>26 декабря в 15:00</strong></span>
+                <span>Калуга, ул. Гурьянова, 41</span>
+            </div>
+
+                        <div class="price-bar">
+                <div class="price-item">
+                    <span>Ребёнок:</span>
+                    <span>1000 ₽</span>
+                </div>
+                <div class="price-item">
+                    <span>Взрослый:</span>
+                    <span>500 ₽</span>
+                </div>
+            </div>
+            
+            <p class="program-text" aria-label="Программа праздника" style="max-width: 650px; margin: 5px auto 15px; font-size: clamp(1rem, 2.5vw, 1.2rem); line-height: 1.5; text-shadow: 0 2px 5px rgba(0,0,0,0.7); color: #ffffff;">
+                Дед Мороз, Снегурочка и весёлый Эльф устроят настоящий праздник с играми, хороводами, танцами и подарками
+            </p>
+
+            <a href="#registration" class="btn">Как записаться</a>
+        </div>
+    </header>
+
+<!-- Блок записи -->
+    <section id="registration" class="registration-section">
+        <h2>Запись на утренник</h2>
+                <a href="https://vk.ru/publicnewmir40ru" target="_blank" rel="noopener noreferrer" class="btn" style="margin-top: 0; margin-bottom: 20px;">Написать организатору</a>
+        <p style="max-width: 600px; margin: 0 auto; font-size: 1.1rem; line-height: 1.6; color: #333; text-align: center;">
+            Напиши, сколько детей и взрослых придёт. Организатор ответит и подтвердит, есть ли места
+        </p>
+    </section>
+
+</body>
+</html>
