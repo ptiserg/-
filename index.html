@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Новогодняя Сказка</title>
+        <title>Новогодняя Сказка</title>
+            <!-- Подключаем сказочный шрифт -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
     <style>
         /* Базовые настройки */
         * {
@@ -88,12 +92,14 @@
         }
 
         /* Заголовок - адаптивный, чтобы влезал на любом телефоне */
-        h1 {
-            font-size: clamp(2rem, 9vw, 4.5rem); /* 9vw гарантирует, что слово "Новогодняя" влезет в экран */
-            font-weight: 700;
+                                        h1 {
+            font-family: 'Lobster', cursive; 
+            /* Увеличиваем размеры: на телефоне до 11vw, на ПК до 6rem */
+            font-size: clamp(2.5rem, 11vw, 6rem); 
+            font-weight: 400; 
             text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
             margin-bottom: 5px;
-            line-height: 1.1; 
+            line-height: 1.15; /* Немного уплотнили строки, чтобы крупный текст смотрелся аккуратно */
             word-wrap: break-word;
         }
 
