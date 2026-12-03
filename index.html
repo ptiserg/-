@@ -12,18 +12,23 @@
             padding: 0;
         }
 
+        html, body {
+            overflow-x: hidden; /* Запрещаем горизонтальную прокрутку */
+            width: 100%;
+        }
+
         html {
             scroll-behavior: smooth;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: #0b1c1a; /* Темный еловый цвет */
+            background-color: #0b1c1a; 
             color: #ffffff;
         }
 
         /* Первый экран (Hero Section) */
-                        .hero {
+        .hero {
             position: relative;
             min-height: 100vh;
             display: flex;
@@ -32,95 +37,98 @@
             justify-content: center;
             text-align: center;
             padding: 20px;
-            /* Мобильный фон по умолчанию */
-                        background-image: url('winter-mobile.webp');
-            background-size: 100% auto; /* Картинка подстраивается под ширину экрана */
-            background-position: center top; /* Прижимаем к верху, чтобы показать звезду */
+            /* Возвращаем нормальное растягивание фона на весь экран */
+            background-image: url('winter-mobile.webp');
+            background-size: cover;
+            background-position: center bottom; 
             background-repeat: no-repeat;
-            filter: brightness(1.3); /* ОСВЕТЛЯЕМ ФОН */
+            filter: brightness(1.2); /* Осветляем */
         }
 
-        /* Затемнение фона для читаемости текста */
-                .hero::before {
+        /* Затемнение фона */
+        .hero::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 30, 60, 0.2); /* Менее темное, слегка синеватое наложение */
+            background: rgba(0, 30, 60, 0.25); 
             z-index: 1;
         }
         
-        /* Добавляем снежинки на фон */
+        /* Снежинки - поднимаем выше, чтобы не мешали заголовку */
         .hero::after {
             content: '❄   ❅   ❆   ❄   ❅   ❆   ❄';
             position: absolute;
-            top: 15%;
+            top: 80px; /* Поднимаем снежинки наверх */
             left: 0;
             width: 100%;
-            font-size: 1.2rem;
-            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.5);
             text-align: center;
-            letter-spacing: 15px;
+            letter-spacing: 10px;
             z-index: 1;
             pointer-events: none;
         }
 
-        /* Контент поверх затемнения */
-                        .hero-content {
+        /* Контент */
+        .hero-content {
             position: relative;
             z-index: 2;
             max-width: 800px;
+            width: 100%; /* Чтобы блок не вылезал за края */
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 20px;
-            /* Отступы, чтобы текст не наезжал на логотипы и домики */
-            margin-top: 80px; 
-            margin-bottom: 150px; /* Увеличенный нижний отступ поднимает весь текст вверх */
-            filter: brightness(1); /* Возвращаем тексту нормальную яркость */
+            gap: 15px;
+            margin-top: 60px; 
+            margin-bottom: 40px;
+            filter: brightness(1); /* Возвращаем тексту нормальный цвет */
         }
 
-        /* Заголовок (Увеличен) */
+        /* Заголовок - адаптивный, чтобы влезал на любом телефоне */
         h1 {
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-size: clamp(2rem, 9vw, 4.5rem); /* 9vw гарантирует, что слово "Новогодняя" влезет в экран */
             font-weight: 700;
-            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
-            margin-bottom: 10px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+            margin-bottom: 5px;
             line-height: 1.1; 
+            word-wrap: break-word;
         }
 
         /* Блок с информацией */
         .event-info {
-            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-size: clamp(0.9rem, 4vw, 1.3rem);
             line-height: 1.6;
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
             display: flex;
             flex-direction: column;
             gap: 8px;
+            width: 100%;
         }
 
         .event-info span {
             display: block;
         }
 
-                /* Компактная полоса с ценами */
+        /* Компактная полоса с ценами */
         .price-bar {
             background-color: rgba(255, 255, 255, 0.95);
             color: #1a1a1a;
-            padding: 10px 15px; /* Уменьшили отступы внутри плашки */
+            padding: 12px 15px;
             border-radius: 10px;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: clamp(0.8rem, 3vw, 1.2rem); /* Шрифт автоматически подстраивается под экран */
+            font-size: clamp(0.75rem, 3.5vw, 1.2rem); /* Уменьшаем шрифт на телефонах */
             font-weight: 600;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
             margin: 10px 0;
             width: 100%;
-            max-width: 600px; /* Чуть расширили, чтобы текст влезал в строку */
-            white-space: nowrap; /* Запрещаем перенос текста на новую строку */
+            max-width: 600px;
+            text-align: center;
+            /* Убрали white-space: nowrap, чтобы текст мог переноситься */
         }
 
         /* Красная кнопка */
@@ -134,7 +142,7 @@
             font-weight: bold;
             letter-spacing: 0.5px;
             transition: background-color 0.3s ease, transform 0.2s ease;
-            box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4);
+            box-shadow: 0 6px 20px rgba(211, 47, 47, 0.5);
             margin-top: 10px;
             display: inline-block;
         }
@@ -148,7 +156,7 @@
             transform: translateY(0);
         }
  
-        /* Блок записи (цель кнопки) */
+        /* Блок записи */
         .registration-section {
             background-color: #f4f4f4;
             color: #333;
@@ -167,13 +175,15 @@
             color: #0b1c1a;
         }
 
-                /* Медиа-запрос для компьютеров */
+        /* Медиа-запрос для компьютеров */
         @media (min-width: 768px) {
             .hero {
                 background-image: url('winter-wide.webp');
-                background-position: center center; /* Возвращаем фон на место для ПК */
+                background-position: center center;
             }
-           
+            .hero::after {
+                top: 20px; /* На ПК снежинки можно вернуть наверх */
+            }
             .hero-content {
                 margin-top: 40px;
                 margin-bottom: 40px;
@@ -185,12 +195,10 @@
 
     <!-- Первый экран -->
     <header class="hero">
-        <!-- Обозначение 3+ в правом верхнем углу -->
-        <div style="position: absolute; top: 15px; right: 20px; font-size: 1.2rem; font-weight: bold; z-index: 10;">3+</div>
+        <div style="position: absolute; top: 15px; right: 20px; font-size: 1.2rem; font-weight: bold; z-index: 10; text-shadow: 0 2px 5px #000;">3+</div>
         
-        <!-- Названия ДЦ в верхней части -->
         <div style="position: absolute; top: 45px; width: 100%; text-align: center; z-index: 10;">
-            <div style="font-size: 1.2rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 2px 5px rgba(0,0,0,0.6);">
+            <div style="font-size: 1rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 2px 5px #000;">
                 ДЦ НОВЫЙ МИР &nbsp;|&nbsp; BOOMKIDS
             </div>
         </div>
@@ -198,24 +206,24 @@
         <div class="hero-content">
             <h1>Новогодняя сказка</h1>
             
-            <h2 style="font-size: clamp(1.2rem, 3vw, 1.8rem); font-weight: 400; margin-top: -10px; margin-bottom: 15px; text-shadow: 0 2px 5px rgba(0,0,0,0.7);">
+            <h2 style="font-size: clamp(1rem, 4vw, 1.8rem); font-weight: 400; margin-top: -5px; margin-bottom: 10px; text-shadow: 0 2px 5px #000;">
                 Маленькие гости. Большой праздник.
             </h2>
             
             <div class="event-info">
-                <p style="max-width: 650px; margin: 0 auto 15px; font-size: clamp(1rem, 2.5vw, 1.2rem); line-height: 1.5; text-shadow: 0 2px 5px rgba(0,0,0,0.7);">
+                <p style="max-width: 650px; margin: 0 auto 10px; text-shadow: 0 2px 5px #000;">
                     Приглашаем детей и их родителей на новогодний утренник в ДЦ «Новый мир» (г. Калуга, ул. Гурьянова, 41)
                 </p>
                 
-                <span><strong>26 декабря в 15:00</strong></span>
-                <span>Калуга, ул. Гурьянова, 41</span>
+                <span style="text-shadow: 0 2px 5px #000;"><strong>26 декабря в 15:00</strong></span>
+                <span style="text-shadow: 0 2px 5px #000;">Калуга, ул. Гурьянова, 41</span>
             </div>
 
-                        <div class="price-bar">
+            <div class="price-bar">
                 <span>Ребенок - 1000 руб (с подарком) &nbsp;|&nbsp; Взрослый - 500 руб</span>
             </div>
             
-            <p class="program-text" aria-label="Программа праздника" style="max-width: 650px; margin: 5px auto 15px; font-size: clamp(1rem, 2.5vw, 1.2rem); line-height: 1.5; text-shadow: 0 2px 5px rgba(0,0,0,0.7); color: #ffffff;">
+            <p class="program-text" aria-label="Программа праздника" style="max-width: 650px; margin: 5px auto 15px; text-shadow: 0 2px 5px #000; font-size: clamp(0.9rem, 3.5vw, 1.2rem); line-height: 1.5;">
                 Дед Мороз, Снегурочка и весёлый Эльф устроят настоящий праздник с играми, хороводами, танцами и подарками
             </p>
 
@@ -235,5 +243,4 @@
     </section>
 
 </body>
-</html>
 </html>
