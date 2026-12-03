@@ -18,7 +18,7 @@
         }
 
         body {
-            background-color: #0b1c1a; /* Темный еловый цвет на случай загрузки */
+            background-color: #0b1c1a; /* Темный еловый цвет */
             color: #ffffff;
         }
 
@@ -47,7 +47,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(8, 30, 25, 0.4); /* Темно-зеленое полупрозрачное наложение */
+            background: rgba(8, 30, 25, 0.4); /* Темно-зеленое наложение */
             z-index: 1;
         }
 
@@ -60,17 +60,21 @@
             flex-direction: column;
             align-items: center;
             gap: 20px;
+            /* Отступы, чтобы текст не наезжал на логотипы */
+            margin-top: 90px; 
+            margin-bottom: 50px;
         }
 
-        /* Заголовок */
-                h1 {
+        /* Заголовок (Увеличен) */
+        h1 {
             font-size: clamp(2.5rem, 6vw, 4.5rem);
             font-weight: 700;
             text-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
             margin-bottom: 10px;
+            line-height: 1.1; 
         }
 
-        /* Блок с информацией (для кого, дата, время, адрес) */
+        /* Блок с информацией */
         .event-info {
             font-size: clamp(1rem, 2.5vw, 1.3rem);
             line-height: 1.6;
@@ -120,6 +124,7 @@
             transition: background-color 0.3s ease, transform 0.2s ease;
             box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4);
             margin-top: 10px;
+            display: inline-block;
         }
 
         .btn:hover {
@@ -131,7 +136,7 @@
             transform: translateY(0);
         }
  
-    /* Блок записи (цель кнопки) */
+        /* Блок записи (цель кнопки) */
         .registration-section {
             background-color: #f4f4f4;
             color: #333;
@@ -150,15 +155,6 @@
             color: #0b1c1a;
         }
 
-        .registration-placeholder {
-            background: #fff;
-            padding: 40px;
-            border-radius: 12px;
-            border: 2px dashed #ccc;
-            color: #666;
-            font-size: 1.2rem;
-        }
-
         /* Медиа-запрос для компьютеров */
         @media (min-width: 768px) {
             .hero {
@@ -171,24 +167,28 @@
             .price-item {
                 gap: 10px;
             }
+            .hero-content {
+                margin-top: 40px;
+                margin-bottom: 40px;
+            }
         }
     </style>
 </head>
 <body>
 
     <!-- Первый экран -->
-        <header class="hero">
-        <!-- Обозначение 3 в правом верхнем углу -->
+    <header class="hero">
+        <!-- Обозначение 3+ в правом верхнем углу -->
         <div style="position: absolute; top: 15px; right: 20px; font-size: 1.2rem; font-weight: bold; z-index: 10;">3+</div>
         
         <!-- Названия ДЦ в верхней части -->
         <div style="position: absolute; top: 45px; width: 100%; text-align: center; z-index: 10;">
-            <div style="font-size: 1.2rem; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 2px 5px rgba(0,0,0,0.6);">
+            <div style="font-size: 1.2rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 2px 5px rgba(0,0,0,0.6);">
                 ДЦ НОВЫЙ МИР &nbsp;|&nbsp; BOOMKIDS
             </div>
         </div>
 
-                <div class="hero-content">
+        <div class="hero-content">
             <h1>Новогодняя сказка</h1>
             
             <h2 style="font-size: clamp(1.2rem, 3vw, 1.8rem); font-weight: 400; margin-top: -10px; margin-bottom: 15px; text-shadow: 0 2px 5px rgba(0,0,0,0.7);">
@@ -204,7 +204,7 @@
                 <span>Калуга, ул. Гурьянова, 41</span>
             </div>
 
-                        <div class="price-bar">
+            <div class="price-bar">
                 <div class="price-item">
                     <span>Ребёнок:</span>
                     <span>1000 ₽</span>
@@ -223,14 +223,18 @@
         </div>
     </header>
 
-<!-- Блок записи -->
+    <!-- Блок записи -->
     <section id="registration" class="registration-section">
         <h2>Запись на утренник</h2>
-                <a href="https://vk.ru/publicnewmir40ru" target="_blank" rel="noopener noreferrer" class="btn" style="margin-top: 0; margin-bottom: 20px;">Написать организатору</a>
+        <a href="https://vk.ru/publicnewmir40ru" target="_blank" rel="noopener noreferrer" class="btn" style="margin-top: 0; margin-bottom: 20px;">Написать организатору</a>
+        
         <p style="max-width: 600px; margin: 0 auto; font-size: 1.1rem; line-height: 1.6; color: #333; text-align: center;">
-            Напиши, сколько детей и взрослых придёт. Организатор ответит и подтвердит, есть ли места
+            Или позвони по номеру <br>
+            <a href="tel:+79105949439" style="color: #d32f2f; font-weight: bold; font-size: 1.3rem; text-decoration: none; display: inline-block; margin-top: 5px;">+7 910 594 9439</a>
         </p>
     </section>
 
+</body>
+</html>
 </body>
 </html>
