@@ -202,7 +202,7 @@
             animation: twinkle 3s infinite alternate; /* Анимация мерцания */
         }
 
-        /* Задаем индивидуальные позиции и размеры для 6 звезд */
+                /* Задаем индивидуальные позиции и размеры для 6 золотых звезд */
         .star:nth-child(1) { top: 15%; left: 10%; font-size: 1.5rem; animation-delay: 0s; }
         .star:nth-child(2) { top: 25%; right: 15%; font-size: 1rem; animation-delay: 1s; }
         .star:nth-child(3) { top: 45%; left: 5%; font-size: 0.8rem; animation-delay: 0.5s; }
@@ -210,6 +210,26 @@
         .star:nth-child(5) { top: 80%; left: 12%; font-size: 1.2rem; animation-delay: 0.8s; }
         .star:nth-child(6) { top: 10%; right: 40%; font-size: 1rem; animation-delay: 2s; }
 
+        /* Стили для серебряных звезд (искр) */
+        .star.silver {
+            color: #E0E0E0; /* Серебристый цвет */
+            text-shadow: 0 0 12px rgba(224, 224, 224, 0.9); /* Серебристое свечение */
+            animation: twinkle-silver 4s infinite alternate; /* Своя анимация */
+        }
+
+        /* Позиции для серебряных звезд */
+        .star:nth-child(7) { top: 5%; left: 30%; font-size: 0.9rem; animation-delay: 0.3s; }
+        .star:nth-child(8) { top: 35%; right: 5%; font-size: 1.3rem; animation-delay: 1.2s; }
+        .star:nth-child(9) { top: 70%; left: 18%; font-size: 0.9rem; animation-delay: 2.1s; }
+        .star:nth-child(10) { top: 85%; right: 22%; font-size: 1rem; animation-delay: 0.7s; }
+        .star:nth-child(11) { top: 55%; left: 42%; font-size: 0.8rem; animation-delay: 1.8s; }
+        .star:nth-child(12) { top: 18%; right: 35%; font-size: 1.1rem; animation-delay: 2.5s; }
+
+        /* Анимация для серебряных звезд (мерцание и легкое вращение) */
+        @keyframes twinkle-silver {
+            0% { opacity: 0.2; transform: scale(0.7) rotate(0deg); }
+            100% { opacity: 1; transform: scale(1.2) rotate(45deg); }
+        }
         /* Анимация мерцания */
         @keyframes twinkle {
             0% { opacity: 0.3; transform: scale(0.8); }
@@ -236,14 +256,22 @@
 
         <!-- Первый экран -->
     <header class="hero">
-        <!-- Блок со звездочками -->
+                <!-- Блок со звездочками -->
         <div class="stars-container">
+            <!-- Золотые звезды -->
             <span class="star">★</span>
             <span class="star">★</span>
             <span class="star">★</span>
             <span class="star">★</span>
             <span class="star">★</span>
             <span class="star">★</span>
+            <!-- Серебряные звезды (искры) -->
+            <span class="star silver">✦</span>
+            <span class="star silver">✦</span>
+            <span class="star silver">✦</span>
+            <span class="star silver">✦</span>
+            <span class="star silver">✦</span>
+            <span class="star silver">✦</span>
         </div>
 
         <div style="position: absolute; top: 15px; right: 20px; font-size: 1.2rem; font-weight: bold; z-index: 10; text-shadow: 0 2px 5px #000;">3+</div>
