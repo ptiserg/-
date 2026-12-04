@@ -92,14 +92,14 @@
         }
 
         /* Заголовок - адаптивный, чтобы влезал на любом телефоне */
-                                        h1 {
+                                                        h1 {
             font-family: 'Lobster', cursive; 
-            /* Увеличиваем размеры: на телефоне до 11vw, на ПК до 6rem */
-            font-size: clamp(2.5rem, 11vw, 6rem); 
+            font-size: clamp(3rem, 15vw, 7.5rem); 
             font-weight: 400; 
-            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+            color: #D4AF37; /* Благородное металлическое золото без желтизны */
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.9); 
             margin-bottom: 5px;
-            line-height: 1.15; /* Немного уплотнили строки, чтобы крупный текст смотрелся аккуратно */
+            line-height: 1.1; 
             word-wrap: break-word;
         }
 
@@ -118,23 +118,23 @@
             display: block;
         }
 
-        /* Компактная полоса с ценами */
+                /* Компактная полоса с ценами */
         .price-bar {
             background-color: rgba(255, 255, 255, 0.95);
             color: #1a1a1a;
-            padding: 12px 15px;
+            padding: 10px 5px; /* Уменьшили боковые отступы, чтобы дать больше места тексту */
             border-radius: 10px;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: clamp(0.75rem, 3.5vw, 1.2rem); /* Уменьшаем шрифт на телефонах */
+            font-size: clamp(0.65rem, 2.9vw, 1.1rem); /* Сделали шрифт чуть меньше для мобильных */
             font-weight: 600;
             box-shadow: 0 4px 15px rgba(0,0,0,0.3);
             margin: 10px 0;
             width: 100%;
             max-width: 600px;
             text-align: center;
-            /* Убрали white-space: nowrap, чтобы текст мог переноситься */
+            white-space: nowrap; /* Жестко запрещаем перенос строк */
         }
 
         /* Красная кнопка */
@@ -181,6 +181,40 @@
             color: #0b1c1a;
         }
 
+                /* Контейнер для звезд */
+        .stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Звезды не будут мешать нажимать на кнопки */
+            z-index: 1; /* Находимся над фоном, но под текстом */
+            overflow: hidden;
+        }
+
+        /* Сами звездочки */
+        .star {
+            position: absolute;
+            color: #F5D061; /* Светло-золотой цвет */
+            text-shadow: 0 0 10px rgba(245, 208, 97, 0.8); /* Свечение */
+            animation: twinkle 3s infinite alternate; /* Анимация мерцания */
+        }
+
+        /* Задаем индивидуальные позиции и размеры для 6 звезд */
+        .star:nth-child(1) { top: 15%; left: 10%; font-size: 1.5rem; animation-delay: 0s; }
+        .star:nth-child(2) { top: 25%; right: 15%; font-size: 1rem; animation-delay: 1s; }
+        .star:nth-child(3) { top: 45%; left: 5%; font-size: 0.8rem; animation-delay: 0.5s; }
+        .star:nth-child(4) { top: 60%; right: 8%; font-size: 1.8rem; animation-delay: 1.5s; }
+        .star:nth-child(5) { top: 80%; left: 12%; font-size: 1.2rem; animation-delay: 0.8s; }
+        .star:nth-child(6) { top: 10%; right: 40%; font-size: 1rem; animation-delay: 2s; }
+
+        /* Анимация мерцания */
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
         /* Медиа-запрос для компьютеров */
         @media (min-width: 768px) {
             .hero {
@@ -190,8 +224,8 @@
             .hero::after {
                 top: 20px; /* На ПК снежинки можно вернуть наверх */
             }
-            .hero-content {
-                margin-top: 40px;
+                        .hero-content {
+                margin-top: 110px; /* Увеличили отступ сверху для ПК, чтобы текст не сливался с логотипами */
                 margin-bottom: 40px;
             }
         }
@@ -199,8 +233,18 @@
 </head>
 <body>
 
-    <!-- Первый экран -->
+        <!-- Первый экран -->
     <header class="hero">
+        <!-- Блок со звездочками -->
+        <div class="stars-container">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+        </div>
+
         <div style="position: absolute; top: 15px; right: 20px; font-size: 1.2rem; font-weight: bold; z-index: 10; text-shadow: 0 2px 5px #000;">3+</div>
         
         <div style="position: absolute; top: 45px; width: 100%; text-align: center; z-index: 10;">
@@ -210,23 +254,26 @@
         </div>
 
         <div class="hero-content">
+                        <!-- Текст приглашения подняли наверх и убрали скобки с адресом -->
+                        <p style="max-width: 650px; margin: 30px auto 10px; text-shadow: 0 2px 5px #000; font-size: clamp(1.1rem, 4vw, 1.4rem); line-height: 1.4;">
+                Приглашаем детей и их родителей на&nbsp;новогодний утренник в&nbsp;ДЦ&nbsp;«Новый&nbsp;мир».
+            </p>
+
+            <!-- Заголовок и подзаголовок теперь идут ниже -->
             <h1>Новогодняя сказка</h1>
             
-            <h2 style="font-size: clamp(1rem, 4vw, 1.8rem); font-weight: 400; margin-top: -5px; margin-bottom: 10px; text-shadow: 0 2px 5px #000;">
+            <h2 style="font-size: clamp(1rem, 4vw, 1.8rem); font-weight: 400; margin-top: -10px; margin-bottom: 5px; text-shadow: 0 2px 5px #000;">
                 Маленькие гости. Большой праздник.
             </h2>
             
+            <!-- Дата и адрес остаются внизу -->
             <div class="event-info">
-                <p style="max-width: 650px; margin: 0 auto 10px; text-shadow: 0 2px 5px #000;">
-                    Приглашаем детей и их родителей на новогодний утренник в ДЦ «Новый мир» (г. Калуга, ул. Гурьянова, 41)
-                </p>
-                
                 <span style="text-shadow: 0 2px 5px #000;"><strong>26 декабря в 15:00</strong></span>
                 <span style="text-shadow: 0 2px 5px #000;">Калуга, ул. Гурьянова, 41</span>
             </div>
 
-            <div class="price-bar">
-                <span>Ребенок - 1000 руб (с подарком) &nbsp;|&nbsp; Взрослый - 500 руб</span>
+                        <div class="price-bar">
+                <span>Ребенок - 1000 руб (с подарком) | Взрослый - 500 руб</span>
             </div>
             
             <p class="program-text" aria-label="Программа праздника" style="max-width: 650px; margin: 5px auto 15px; text-shadow: 0 2px 5px #000; font-size: clamp(0.9rem, 3.5vw, 1.2rem); line-height: 1.5;">
