@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -118,23 +118,24 @@
             display: block;
         }
 
-                /* Компактная полоса с ценами */
+                       /* Компактная полоса с ценами */
         .price-bar {
             background-color: rgba(255, 255, 255, 0.95);
             color: #1a1a1a;
-            padding: 10px 5px; /* Уменьшили боковые отступы, чтобы дать больше места тексту */
+            padding: 12px 10px; /* Вернули нормальные отступы, чтобы текст не прилипал к краям */
             border-radius: 10px;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: clamp(0.65rem, 2.9vw, 1.1rem); /* Сделали шрифт чуть меньше для мобильных */
+            font-size: clamp(0.75rem, 3.2vw, 1.1rem); /* Слегка увеличили минимальный размер для читаемости */
             font-weight: 600;
             box-shadow: 0 4px 15px rgba(0,0,0,0.3);
             margin: 10px 0;
             width: 100%;
             max-width: 600px;
             text-align: center;
-            white-space: nowrap; /* Жестко запрещаем перенос строк */
+            line-height: 1.4; /* Добавили интервал, чтобы при переносе строки текст не слипался */
+            /* Убрали white-space: nowrap, чтобы текст мог переноситься */
         }
 
         /* Красная кнопка */
@@ -272,8 +273,8 @@
                 <span style="text-shadow: 0 2px 5px #000;">Калуга, ул. Гурьянова, 41</span>
             </div>
 
-                        <div class="price-bar">
-                <span>Ребенок - 1000 руб (с подарком) | Взрослый - 500 руб</span>
+                                    <div class="price-bar">
+                <span>Ребенок - 1000 ₽ (с подарком) &nbsp;|&nbsp; Взрослый - 500 ₽</span>
             </div>
             
             <p class="program-text" aria-label="Программа праздника" style="max-width: 650px; margin: 5px auto 15px; text-shadow: 0 2px 5px #000; font-size: clamp(0.9rem, 3.5vw, 1.2rem); line-height: 1.5;">
